@@ -1,4 +1,3 @@
-# 📋 Especificaciones Backend para DoctorWare
 
 ## Guía técnica para el equipo Backend (ASP.NET Core + PostgreSQL)
 
