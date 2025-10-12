@@ -423,6 +423,18 @@ public class JwtTokenGenerator
 │ - Paciente  │
 └─────────────┘
 
+### 🧠 Descripción General
+
+- **PERSONAS**: Contiene la información demográfica básica de todos los individuos.  
+- **USUARIOS**: Se asocian a credenciales del sistema (login).  
+- **PROFESIONALES**: Representan médicos o especialistas (con su especialidad).  
+- **SECRETARIOS**: Personal administrativo con legajo.  
+- **PACIENTES**: Personas atendidas, vinculadas a una obra social.  
+- **USUARIOS_ROLES**: Relación **N:N** entre usuarios y roles del sistema.  
+- **ROLES**: Define los tipos de permisos y niveles de acceso (Admin, Profesional, Secretario, Paciente).  
+- **SECRETARIOS_PROFESIONALES**: Relación que vincula qué secretarios asisten a qué profesionales.  
+
+---
 
 ### ⚠️ IMPORTANTE: Valores del claim "role"
 
