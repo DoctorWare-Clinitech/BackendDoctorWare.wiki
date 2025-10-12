@@ -396,6 +396,32 @@ public class JwtTokenGenerator
 }
 ```
 
+Modelo de relaciones para PERSONAS 
+
+┌─────────────┐
+│  PERSONAS   │ ← Datos demográficos generales
+└──────┬──────┘
+       │
+       ├──────────────────────┬──────────────────────┬─────────────────┐
+       │                      │                      │                 │
+┌──────▼──────┐      ┌───────▼────────┐    ┌───────▼────────┐  ┌─────▼──────┐
+│  USUARIOS   │      │ PROFESIONALES  │    │  SECRETARIOS   │  │  PACIENTES │
+│ (Credencial)│      │  (Especialidad)│    │   (Legajo)     │  │ (Obra Soc.)│
+└──────┬──────┘      └────────────────┘    └────────┬───────┘  └────────────┘
+       │                                             │
+┌──────▼──────────┐                          ┌──────▼─────────────┐
+│ USUARIOS_ROLES  │                          │ SECRETARIOS        │
+│  (N:N Relación) │                          │  _PROFESIONALES    │
+└─────────────────┘                          └────────────────────┘
+       │
+┌──────▼──────┐
+│   ROLES     │
+│ - Admin     │
+│ - Profesion │
+│ - Secretar  │
+│ - Paciente  │
+└─────────────┘
+
 ### ⚠️ IMPORTANTE: Valores del claim "role"
 
 El claim `role` **DEBE** ser exactamente uno de estos valores (lowercase):
