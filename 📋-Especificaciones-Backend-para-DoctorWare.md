@@ -40,13 +40,12 @@
 ### Paquetes NuGet requeridos
 
 ```xml
-<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
-<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
-<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.0" />
-<PackageReference Include="FluentValidation.AspNetCore" Version="11.3.0" />
-<PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
-<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
-<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+ <PackageReference Include="Dapper" Version="2.1.66" />
+ <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+ <PackageReference Include="Npgsql" Version="9.0.4" />
+ <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+ <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+ <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
 
 <!-- Testing -->
 <PackageReference Include="xUnit" Version="2.6.0" />
