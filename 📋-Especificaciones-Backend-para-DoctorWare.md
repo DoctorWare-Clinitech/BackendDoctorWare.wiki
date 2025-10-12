@@ -396,8 +396,9 @@ public class JwtTokenGenerator
 }
 ```
 
-Modelo de relaciones para PERSONAS 
+# 🧩 Diagrama de Relaciones — Sistema de Personas
 
+```text
 ┌─────────────┐
 │  PERSONAS   │ ← Datos demográficos generales
 └──────┬──────┘
@@ -406,7 +407,7 @@ Modelo de relaciones para PERSONAS
        │                      │                      │                 │
 ┌──────▼──────┐      ┌───────▼────────┐    ┌───────▼────────┐  ┌─────▼──────┐
 │  USUARIOS   │      │ PROFESIONALES  │    │  SECRETARIOS   │  │  PACIENTES │
-│ (Credencial)│      │  (Especialidad)│    │   (Legajo)     │  │ (Obra Soc.)│
+│ (Credencial)│      │ (Especialidad) │    │   (Legajo)     │  │ (Obra Soc.)│
 └──────┬──────┘      └────────────────┘    └────────┬───────┘  └────────────┘
        │                                             │
 ┌──────▼──────────┐                          ┌──────▼─────────────┐
@@ -421,6 +422,7 @@ Modelo de relaciones para PERSONAS
 │ - Secretar  │
 │ - Paciente  │
 └─────────────┘
+
 
 ### ⚠️ IMPORTANTE: Valores del claim "role"
 
