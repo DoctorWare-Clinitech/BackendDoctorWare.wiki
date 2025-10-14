@@ -123,6 +123,83 @@ Añade columnas de auditoría (`fechacreacion`, `version`) y un trigger a una ta
 CALL agregar_versionado('public', 'ROLES');
 ```
 
+## Procedimientos para Modificar Estructuras (ALTER)
+
+### 6. `renombrar_tabla`
+
+Cambia el nombre de una tabla existente.
+
+**Ejemplo:** `CALL renombrar_tabla('public', 'roles', 'roles_del_sistema');`
+
+### 7. `renombrar_columna`
+
+Cambia el nombre de una columna.
+
+**Ejemplo:** `CALL renombrar_columna('public', 'roles_del_sistema', 'nombre', 'nombre_rol');`
+
+### 8. `modificar_tipo_columna`
+
+Modifica el tipo de dato de una columna. **¡Cuidado!** Puede fallar si los datos existentes no son compatibles con el nuevo tipo.
+
+**Ejemplo:** `CALL modificar_tipo_columna('public', 'personas', 'nro_documento', 'VARCHAR(25)');`
+
+### 9. `agregar_constraint_check`
+
+Añade una restricción `CHECK` a una tabla.
+
+**Ejemplo:** `CALL agregar_constraint_check('public', 'usuarios', 'chk_intentos_fallidos', 'intentos_fallidos >= 0');`
+
+### 10. `agregar_valor_default`
+
+Establece un valor por defecto para una columna.
+
+**Ejemplo:** `CALL agregar_valor_default('public', 'personas', 'pais', '''Argentina''');`
+
+### 11. `quitar_valor_default`
+
+Elimina el valor por defecto de una columna.
+
+**Ejemplo:** `CALL quitar_valor_default('public', 'personas', 'pais');`
+
+### 12. `hacer_columna_nullable`
+
+Permite que una columna acepte valores `NULL`.
+
+**Ejemplo:** `CALL hacer_columna_nullable('public', 'personas', 'apellido');`
+
+### 13. `hacer_columna_not_null`
+
+Hace que una columna sea `NOT NULL`. **¡Cuidado!** Fallará si la columna ya contiene valores `NULL`.
+
+**Ejemplo:** `CALL hacer_columna_not_null('public', 'personas', 'apellido');`
+
+## Procedimientos para Eliminar Estructuras (DROP)
+
+### 14. `eliminar_tabla`
+
+Elimina una tabla completa. **¡Cuidado!** Usa `CASCADE`, por lo que también elimina objetos dependientes.
+
+**Ejemplo:** `CALL eliminar_tabla('public', 'usuarios_roles');`
+
+### 15. `eliminar_columna`
+
+Elimina una columna de una tabla.
+
+**Ejemplo:** `CALL eliminar_columna('public', 'personas', 'telefono_principal');`
+
+### 16. `eliminar_indice`
+
+Elimina un índice por su nombre.
+
+**Ejemplo:** `CALL eliminar_indice('public', 'idx_usuarios_email');`
+
+### 17. `eliminar_fk`
+
+Elimina una constraint de clave foránea por su nombre.
+
+**Ejemplo:** `CALL eliminar_fk('public', 'usuarios_roles', 'fk_usuarios_roles_id_roles');`
+
+
 ### Ejemplo Completo
 
 A continuación, un ejemplo de cómo usar los procedimientos en conjunto para crear dos tablas relacionadas: `TIPOS_DOCUMENTO` y `PERSONAS`.
